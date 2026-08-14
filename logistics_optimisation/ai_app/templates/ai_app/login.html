@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Logistics AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="flex w-full max-w-6xl mx-auto h-[90vh] shadow-2xl rounded-xl overflow-hidden">
+        <!-- Left side - Image (visible on larger screens) -->
+        <div class="hidden md:block w-1/2 bg-cover bg-center" 
+             style="background-image: url('https://images.unsplash.com/photo-1592085198739-ffcad7f36b54?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')">
+        </div>
+
+        <!-- Right side - Login form -->
+        <div class="w-full md:w-1/2 flex items-center justify-center p-8 lg:p-12 bg-white">
+            <form method="post" class="w-full max-w-md space-y-6">
+                {% csrf_token %}
+
+                <div class="text-center">
+                    <h2 class="text-4xl font-bold text-gray-900">Sign In</h2>
+                    <p class="mt-3 text-gray-600">Welcome back! Please sign in to continue</p>
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="p-4 text-sm rounded-lg bg-red-50 text-red-800 border border-red-200">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- Google Sign-in (placeholder) -->
+                <button type="button" class="w-full flex items-center justify-center gap-3 py-3 px-4 border border-gray-300 rounded-full hover:bg-gray-50 transition">
+                    <img src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/login/googleLogo.svg" alt="Google" class="h-5">
+                    <span class="text-gray-700 font-medium">Continue with Google</span>
+                </button>
+
+                <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-4 bg-white text-gray-500">or sign in with email</span>
+                    </div>
+                </div>
+
+                <!-- Email / Username -->
+                <div class="relative">
+                    <input type="text" name="username" id="username" required
+                           class="peer w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition"
+                           placeholder=" " />
+                    <label for="username" class="absolute left-4 top-3 text-gray-500 text-sm transition-all duration-200 peer-focus:-top-2 peer-focus:text-xs peer-focus:text-indigo-600 peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs peer-not-placeholder-shown:text-indigo-600 bg-white px-1">
+                        Username
+                    </label>
+                </div>
+
+                <!-- Password -->
+                <div class="relative">
+                    <input type="password" name="password" id="password" required
+                           class="peer w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition"
+                           placeholder=" " />
+                    <label for="password" class="absolute left-4 top-3 text-gray-500 text-sm transition-all duration-200 peer-focus:-top-2 peer-focus:text-xs peer-focus:text-indigo-600 peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs peer-not-placeholder-shown:text-indigo-600 bg-white px-1">
+                        Password
+                    </label>
+                </div>
+
+                <!-- Remember me & Forgot password -->
+                <div class="flex items-center justify-between text-sm text-gray-600">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="text-indigo-600 hover:underline">Forgot password?</a>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" 
+                        class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white font-medium rounded-full shadow-lg hover:from-indigo-700 hover:to-indigo-800 transition-all transform hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-indigo-300">
+                    Sign In
+                </button>
+
+                <!-- Sign up link -->
+                <p class="text-center text-sm text-gray-600 mt-6">
+                    Don’t have an account? 
+                    <a href="#" class="text-indigo-600 font-medium hover:underline">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>

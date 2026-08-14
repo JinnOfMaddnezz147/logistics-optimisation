@@ -1,0 +1,190 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{% block title %}Logistics Optimisation AI{% endblock %}</title>
+
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        .navbar {
+            background: #1e3a5f;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+        .navbar-links a:hover {
+            color: #4da3ff;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+            min-height: calc(100vh - 120px);
+        }
+        h1, h2 {
+            color: #1e3a5f;
+            margin-bottom: 1.2rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #4da3ff;
+            color: white;
+            padding: 0.85rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn:hover {
+            background: #3a8cff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(77, 163, 255, 0.3);
+        }
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid;
+        }
+        .alert-success { background: #e8f5e9; color: #2e7d32; border-color: #4caf50; }
+        .alert-danger  { background: #ffebee; color: #c62828; border-color: #f44336; }
+        .alert-info    { background: #e3f2fd; color: #1565c0; border-color: #2196f3; }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <!-- Navbar --> <!--
+    <nav class="navbar">
+        <div class="navbar-brand">Logistics Optimisation AI</div>
+        <div class="navbar-links">
+            <a href="{% url 'home' %}">Home</a>
+
+            {% if request.session.logged_in %}
+                <!-- Logged in state --><!--
+                <a href="{% url 'optimise' %}">Optimise</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <!-- Not logged in -->  <!--
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Main content -->   <!--
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-danger{% else %}alert-info{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logistics AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-[844px] w-full">
+    <div class="w-full hidden md:inline-block">
+        <!--<img class="h-full" src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/login/leftSideImage.png" alt="leftSideImage"> -->
+        <img class="h-full" src="https://images.unsplash.com/photo-1592085198739-ffcad7f36b54?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="leftSideImage">
+    </div>
+
+    <div class="w-full flex flex-col items-center justify-center">
+
+        <form class="md:w-96 w-80 flex flex-col items-center justify-center">
+            <h2 class="text-4xl text-gray-900 font-medium">Sign in</h2>
+            <p class="text-sm text-gray-500/90 mt-3">Welcome back! Please sign in to continue</p>
+
+            <button type="button" class="w-full mt-8 bg-gray-500/10 flex items-center justify-center h-12 rounded-full">
+                <img src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/login/googleLogo.svg" alt="googleLogo">
+            </button>
+
+            <div class="flex items-center gap-4 w-full my-5">
+                <div class="w-full h-px bg-gray-300/90"></div>
+                <p class="w-full text-nowrap text-sm text-gray-500/90">or sign in with email</p>
+                <div class="w-full h-px bg-gray-300/90"></div>
+            </div>
+
+            <div class="flex items-center w-full bg-transparent border border-gray-300/60 h-12 rounded-full overflow-hidden pl-6 gap-2">
+                <svg width="16" height="11" viewBox="0 0 16 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M0 .55.571 0H15.43l.57.55v9.9l-.571.55H.57L0 10.45zm1.143 1.138V9.9h13.714V1.69l-6.503 4.8h-.697zM13.749 1.1H2.25L8 5.356z" fill="#6B7280"/>
+                </svg>
+                <input type="email" placeholder="Email id" class="bg-transparent text-gray-500/80 placeholder-gray-500/80 outline-none text-sm w-full h-full" required>                 
+            </div>
+
+            <div class="flex items-center mt-6 w-full bg-transparent border border-gray-300/60 h-12 rounded-full overflow-hidden pl-6 gap-2">
+                <svg width="13" height="17" viewBox="0 0 13 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 8.5c0-.938-.729-1.7-1.625-1.7h-.812V4.25C10.563 1.907 8.74 0 6.5 0S2.438 1.907 2.438 4.25V6.8h-.813C.729 6.8 0 7.562 0 8.5v6.8c0 .938.729 1.7 1.625 1.7h9.75c.896 0 1.625-.762 1.625-1.7zM4.063 4.25c0-1.406 1.093-2.55 2.437-2.55s2.438 1.144 2.438 2.55V6.8H4.061z" fill="#6B7280"/>
+                </svg>
+                <input type="password" placeholder="Password" class="bg-transparent text-gray-500/80 placeholder-gray-500/80 outline-none text-sm w-full h-full" required>
+            </div>
+
+            <div class="w-full flex items-center justify-between mt-8 text-gray-500/80">
+                <div class="flex items-center gap-2">
+                    <input class="h-5" type="checkbox" id="checkbox">
+                    <label class="text-sm" for="checkbox">Remember me</label>
+                </div>
+                <a class="text-sm underline" href="#">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="mt-8 w-full h-11 rounded-full text-white bg-indigo-500 hover:opacity-90 transition-opacity">
+                Login
+            </button>
+            <p class="text-gray-500/90 text-sm mt-4">Don’t have an account? <a class="text-indigo-400 hover:underline" href="#">Sign up</a></p>
+        </form>
+    </div>
+</div>
+</body>
+</html>
+
+

@@ -1,0 +1,26 @@
+from django.http import JsonResponse
+from django.shortcuts import render
+import joblib  # For loading your trained models
+import pandas as pd
+
+def optimise_logistics(request):
+    if request.method == 'POST':
+        # Example: Get input from form or JSON
+        input_data = request.POST.get('input_data')  # Or parse JSON for API
+        # Load your stockout model (adjust path)
+        model = joblib.load('path/to/stockout_model.pkl')
+        # Run prediction (use your predict function)
+        result = your_predict_function(input_data)  # Replace with your function
+        return JsonResponse({'result': result})
+    return render(request, 'ai_app/optimise.html')  # Template for form
+# ai_app/views.py or ai_app/utils.py
+import os
+from django.conf import settings
+
+MODEL_DIR = os.path.join(settings.BASE_DIR, 'ai_app', 'ml_models')
+
+stockout_model = joblib.load(os.path.join(MODEL_DIR, 'stockout_predictor.pkl'))
+stockout_features = joblib.load(os.path.join(MODEL_DIR, 'feature_columns.pkl'))
+from django.conf import settings
+
+model = joblib.load(os.path.join(settings.ML_MODELS_DIR, 'stockout_predictor.pkl'))

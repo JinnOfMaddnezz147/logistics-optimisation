@@ -1,0 +1,182 @@
+
+{% extends 'ai_app/base.html' %}
+{% block title %}Home - Logistics Optimisation AI{% endblock %}
+
+{% block extra_head %}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        .hero-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .image-wrapper {
+            position: relative;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 10px 20px -8px rgba(99, 102, 241, 0.3);
+        }
+        .image-wrapper img {
+            width: 100%;
+            max-width: 480px;
+            object-fit: cover;
+            display: block;
+        }
+        .community-badge {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 18rem;
+        }
+        .avatar-stack {
+            display: flex;
+        }
+        .avatar {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 9999px;
+            border: 3px solid white;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .avatar:hover {
+            transform: translateY(-4px);
+            z-index: 10;
+        }
+        .more-count {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 9999px;
+            background: #6366f1;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 3px solid white;
+            transition: transform 0.3s ease;
+        }
+        .more-count:hover {
+            transform: translateY(-4px);
+        }
+        .content-side {
+            max-width: 32rem;
+        }
+        .title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .divider {
+            width: 6rem;
+            height: 4px;
+            background: linear-gradient(to right, #6366f1, #c7d2fe);
+            border-radius: 9999px;
+            margin: 1rem 0;
+        }
+        .description {
+            color: #475569;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-top: 2rem;
+        }
+        .cta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 2.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(to right, #6366f1, #8b5cf6);
+            color: white;
+            font-weight: 600;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.25);
+        }
+        .cta-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.35);
+        }
+        @media (min-width: 768px) {
+            .hero-grid {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <section class="hero-grid">
+        <!-- Left: Fancy image with community badge -->
+        <div class="image-wrapper">
+            <img src="https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?q=80&w=900&auto=format&fit=crop"
+                 alt="Logistics & Supply Chain Visualization">
+
+            <!-- Community badge overlay -->
+            <div class="community-badge">
+                <div class="avatar-stack">
+                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=100" alt="user"
+                         class="avatar">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100" alt="user"
+                         class="avatar">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100" alt="user"
+                         class="avatar">
+                    <div class="more-count">50+</div>
+                </div>
+                <p class="text-sm font-medium text-slate-800"></p>
+            </div>
+        </div>
+
+        <!-- Right: Text content -->
+        <div class="content-side">
+            <h1 class="title">What we do?</h1>
+            <div class="divider"></div>
+
+            <p class="description mt-8">
+                Logistics Optimisation AI helps you build faster and smarter decisions by transforming your historical logistics data into powerful insights and actionable recommendations.
+            </p>
+
+            <p class="description mt-6">
+                Whether you're managing inventory, choosing carriers, optimizing routes, or maximizing profit — our AI analyzes patterns, predicts risks, and suggests the best possible choices.
+            </p>
+
+            <p class="description mt-6">
+                From stockout prevention to cost-profit balancing, we empower you to operate efficiently and scale confidently.
+            </p>
+
+            {% if request.session.logged_in %}
+                <a href="{% url 'optimise' %}" class="cta-link">
+                    Start Optimising Now
+                    <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.53 6.53a.75.75 0 0 0 0-1.06L7.757.697a.75.75 0 1 0-1.06 1.06L10.939 6l-4.242 4.243a.75.75 0 0 0 1.06 1.06zM0 6v.75h12v-1.5H0z" fill="#fff"/>
+                    </svg>
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" class="cta-link">
+                    Login to Get Started
+                    <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.53 6.53a.75.75 0 0 0 0-1.06L7.757.697a.75.75 0 1 0-1.06 1.06L10.939 6l-4.242 4.243a.75.75 0 0 0 1.06 1.06zM0 6v.75h12v-1.5H0z" fill="#fff"/>
+                    </svg>
+                </a>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

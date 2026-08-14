@@ -1,0 +1,331 @@
+{% extends 'ai_app/base.html' %}
+
+{% block title %}Optimise Your Order{% endblock %}
+
+{% block extra_head %}
+<style>
+    .optimise-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2rem;
+        background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+        text-align: center;
+        color: #1a2a44;
+        margin-bottom: 2rem;
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+    }
+
+    .form-group {
+        position: relative;
+        margin-bottom: 1.8rem;
+    }
+
+    .form-group label {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        color: #6b7280;
+        font-size: 0.95rem;
+        pointer-events: none;
+        transition: all 0.25s ease;
+        transform-origin: left top;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 1.1rem 1rem 0.6rem;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        font-size: 1rem;
+        background: white;
+        transition: all 0.25s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .form-group input:focus + label,
+    .form-group input:not(:placeholder-shown) + label,
+    .form-group select:focus + label,
+    .form-group select:not(:placeholder-shown) + label {
+        top: -0.5rem;
+        left: 0.8rem;
+        font-size: 0.78rem;
+        color: #3b82f6;
+        background: white;
+        padding: 0 0.4rem;
+        transform: scale(0.9);
+    }
+
+    .submit-btn {
+        grid-column: 1 / -1;
+        margin-top: 1.5rem;
+        padding: 1.1rem;
+        background: linear-gradient(90deg, #3b82f6, #2563eb);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25);
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
+        background: linear-gradient(90deg, #2563eb, #1d4ed8);
+    }
+
+    .result-container {
+        margin-top: 3rem;
+        padding: 2rem;
+        background: white;
+        border-radius: 16px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    }
+
+    .result-title {
+        color: #1e40af;
+        margin-bottom: 1.5rem;
+        font-size: 1.6rem;
+    }
+
+    .metric {
+        display: inline-block;
+        background: #eff6ff;
+        color: #1e40af;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        margin-right: 1rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    .high-risk { background: #fee2e2; color: #991b1b; }
+    .medium-risk { background: #fef3c7; color: #92400e; }
+    .low-risk { background: #ecfdf5; color: #065f46; }
+
+    .rec-list {
+        margin-top: 1.5rem;
+        padding-left: 1.2rem;
+    }
+
+    .rec-list li {
+        margin-bottom: 0.8rem;
+        font-size: 1.05rem;
+        color: #374151;
+    }
+
+    .rec-list li strong {
+        color: #1e40af;
+    }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="optimise-container">
+        <h1>Optimise Your Order</h1>
+        <br>
+
+        {% if result.error %}
+            <div class="alert alert-danger p-6 rounded-xl bg-red-50 border-l-4 border-red-500 text-red-800 shadow-sm">
+                {{ result.error }}
+            </div>
+        {% elif result %}
+            <!-- Prediction Results -->
+            <div class="result-container p-8 rounded-2xl bg-gradient-to-br from-white to-blue-50 border border-blue-100 shadow-lg">
+                <h2 class="result-title text-2xl font-bold text-indigo-800 mb-6">Prediction Results</h2>
+
+                <div class="flex flex-wrap gap-4 mb-6">
+                    <span class="metric px-6 py-3 rounded-full font-semibold text-lg
+                        {% if result.stockout_risk == 'High' %}bg-red-100 text-red-800 border border-red-300
+                        {% elif result.stockout_risk == 'Medium' %}bg-yellow-100 text-yellow-800 border border-yellow-300
+                        {% else %}bg-green-100 text-green-800 border border-green-300{% endif %}">
+                        Risk: {{ result.stockout_risk }}
+                    </span>
+
+                    <span class="metric px-6 py-3 rounded-full font-semibold text-lg bg-blue-100 text-blue-800 border border-blue-300">
+                        Probability: {{ result.stockout_probability }}%
+                    </span>
+                </div>
+
+                <p class="text-lg mb-6">
+                    <strong class="text-indigo-700">Safety Stock Suggestion:</strong> 
+                    {{ result.safety_stock_suggestion|default:"N/A" }}
+                </p>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-8 mb-4">Recommendations</h3>
+                <ul class="rec-list space-y-3 text-gray-700 text-base">
+                    {% for rec in result.combined_recommendations %}
+                        <li class="pl-6 relative before:content-['→'] before:absolute before:left-0 before:text-indigo-600 before:font-bold">
+                            {{ rec }}
+                        </li>
+                    {% empty %}
+                        <li class="text-gray-500 italic">No recommendations available yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- FANCY PROFIT RECOMMENDATION SECTION -->
+            <div class="profit-highlight mt-12 p-8 rounded-2xl bg-gradient-to-br from-indigo-50 via-purple-50 to-blue-50 border border-indigo-200 shadow-2xl">
+                <h3 class="text-3xl font-extrabold text-indigo-900 mb-8 text-center tracking-tight">
+                    Profit Recommendation <span class="text-indigo-600 font-bold">(Historical Best)</span>
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Carrier -->
+                    <div class="profit-card bg-white p-6 rounded-xl shadow-lg border border-indigo-100 hover:shadow-2xl hover:border-indigo-300 transition-all duration-300">
+                        <h4 class="text-lg font-semibold text-indigo-800 mb-3">Best Carrier</h4>
+                        <p class="text-2xl font-bold text-indigo-700">{{ result.profit_recommendation.best_carrier|default:"N/A" }}</p>
+                    </div>
+
+                    <!-- Mode -->
+                    <div class="profit-card bg-white p-6 rounded-xl shadow-lg border border-indigo-100 hover:shadow-2xl hover:border-indigo-300 transition-all duration-300">
+                        <h4 class="text-lg font-semibold text-indigo-800 mb-3">Best Mode</h4>
+                        <p class="text-2xl font-bold text-indigo-700">{{ result.profit_recommendation.best_mode|default:"N/A" }}</p>
+                    </div>
+
+                    <!-- Supplier -->
+                    <div class="profit-card bg-white p-6 rounded-xl shadow-lg border border-indigo-100 hover:shadow-2xl hover:border-indigo-300 transition-all duration-300">
+                        <h4 class="text-lg font-semibold text-indigo-800 mb-3">Best Supplier</h4>
+                        <p class="text-2xl font-bold text-indigo-700">{{ result.profit_recommendation.best_supplier|default:"N/A" }}</p>
+                    </div>
+
+                    <!-- Avg Profit (highlighted more) -->
+                    <div class="profit-card bg-gradient-to-br from-green-50 to-emerald-100 p-6 rounded-xl shadow-lg border border-green-200 hover:shadow-2xl hover:border-green-400 transition-all duration-300">
+                        <h4 class="text-lg font-semibold text-green-800 mb-3">Expected Avg Profit</h4>
+                        <p class="text-3xl font-extrabold text-green-700">₹ {{ result.profit_recommendation.avg_profit|default:"N/A" }}</p>
+                    </div>
+                </div>
+
+                {% if result.profit_recommendation.note %}
+                    <div class="mt-8 text-center">
+                        <p class="text-lg text-gray-700 italic bg-white/60 inline-block px-6 py-3 rounded-full border border-gray-200 shadow-sm">
+                            <strong>Note:</strong> {{ result.profit_recommendation.note }}
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+            <br>
+        {% endif %}
+
+        <!-- Your existing form remains unchanged -->
+        <form method="post" class="form-grid mt-12">
+            {% csrf_token %}
+            <!-- Left column -->
+            <div class="form-group">
+                <input type="number" name="order_qty" id="order_qty" value="{{ input_data.order_qty|default:70 }}" min="1" placeholder=" " required>
+                <label for="order_qty">Order Quantity</label>
+            </div>
+
+            <div class="form-group">
+                <input type="number" name="prod_volume" id="prod_volume" value="{{ input_data.prod_volume|default:600 }}" min="100" placeholder=" " required>
+                <label for="prod_volume">Production Volume</label>
+            </div>
+
+            <div class="form-group">
+                <input type="number" step="0.01" name="price" id="price" value="{{ input_data.price|default:60.0 }}" min="0" placeholder=" " required>
+                <label for="price">Price per Unit</label>
+            </div>
+
+            <div class="form-group">
+                <input type="number" step="0.1" name="defect_rate" id="defect_rate" value="{{ input_data.defect_rate|default:1.8 }}" min="0" placeholder=" " required>
+                <label for="defect_rate">Defect Rate (%)</label>
+            </div>
+
+            <div class="form-group">
+                <input type="number" name="lead_time_days" id="lead_time_days" value="{{ input_data.total_lead_time_days|default:55 }}" min="1" placeholder=" " required>
+                <label for="lead_time_days">Total Lead Time (days)</label>
+            </div>
+
+            <!-- Right column -->
+            <div class="form-group">
+                <select name="product_type" id="product_type">
+                    <option value="" disabled {% if not input_data.product_type %}selected{% endif %}>Select Product Type</option>
+                    <option value="haircare" {% if input_data.product_type == 'haircare' %}selected{% endif %}>Haircare</option>
+                    <option value="skincare" {% if input_data.product_type == 'skincare' %}selected{% endif %}>Skincare</option>
+                    <option value="cosmetics" {% if input_data.product_type == 'cosmetics' %}selected{% endif %}>Cosmetics</option>
+                </select>
+                <label for="product_type">Product Type</label>
+            </div>
+
+            <div class="form-group">
+                <select name="carrier" id="carrier">
+                    <option value="" disabled {% if not input_data.carrier %}selected{% endif %}>Select Carrier</option>
+                    <option value="Carrier A" {% if input_data.carrier == 'Carrier A' %}selected{% endif %}>Carrier A</option>
+                    <option value="Carrier B" {% if input_data.carrier == 'Carrier B' %}selected{% endif %}>Carrier B</option>
+                    <option value="Carrier C" {% if input_data.carrier == 'Carrier C' %}selected{% endif %}>Carrier C</option>
+                </select>
+                <label for="carrier">Carrier</label>
+            </div>
+
+            <div class="form-group">
+                <select name="transport_mode" id="transport_mode">
+                    <option value="" disabled {% if not input_data.transport_mode %}selected{% endif %}>Select Mode</option>
+                    <option value="Road" {% if input_data.transport_mode == 'Road' %}selected{% endif %}>Road</option>
+                    <option value="Rail" {% if input_data.transport_mode == 'Rail' %}selected{% endif %}>Rail</option>
+                    <option value="Sea" {% if input_data.transport_mode == 'Sea' %}selected{% endif %}>Sea</option>
+                    <option value="Air" {% if input_data.transport_mode == 'Air' %}selected{% endif %}>Air</option>
+                </select>
+                <label for="transport_mode">Transport Mode</label>
+            </div>
+
+            <div class="form-group">
+                <select name="routes" id="routes">
+                    <option value="" disabled {% if not input_data.routes %}selected{% endif %}>Select Route</option>
+                    <option value="Route A" {% if input_data.routes == 'Route A' %}selected{% endif %}>Route A</option>
+                    <option value="Route B" {% if input_data.routes == 'Route B' %}selected{% endif %}>Route B</option>
+                    <option value="Route C" {% if input_data.routes == 'Route C' %}selected{% endif %}>Route C</option>
+                </select>
+                <label for="routes">Route</label>
+            </div>
+
+            <div class="form-group">
+                <select name="supplier_name" id="supplier_name">
+                    <option value="" disabled {% if not input_data.supplier_name %}selected{% endif %}>Select Supplier</option>
+                    <option value="Supplier 1" {% if input_data.supplier_name == 'Supplier 1' %}selected{% endif %}>Supplier 1</option>
+                    <option value="Supplier 2" {% if input_data.supplier_name == 'Supplier 2' %}selected{% endif %}>Supplier 2</option>
+                    <option value="Supplier 3" {% if input_data.supplier_name == 'Supplier 3' %}selected{% endif %}>Supplier 3</option>
+                    <option value="Supplier 4" {% if input_data.supplier_name == 'Supplier 4' %}selected{% endif %}>Supplier 4</option>
+                    <option value="Supplier 5" {% if input_data.supplier_name == 'Supplier 5' %}selected{% endif %}>Supplier 5</option>
+                </select>
+                <label for="supplier_name">Supplier</label>
+            </div>
+
+            <div class="form-group">
+                <select name="location" id="location">
+                    <option value="" disabled {% if not input_data.location %}selected{% endif %}>Select Location</option>
+                    <option value="Mumbai" {% if input_data.location == 'Mumbai' %}selected{% endif %}>Mumbai</option>
+                    <option value="Kolkata" {% if input_data.location == 'Kolkata' %}selected{% endif %}>Kolkata</option>
+                    <option value="Delhi" {% if input_data.location == 'Delhi' %}selected{% endif %}>Delhi</option>
+                    <option value="Chennai" {% if input_data.location == 'Chennai' %}selected{% endif %}>Chennai</option>
+                    <option value="Bangalore" {% if input_data.location == 'Bangalore' %}selected{% endif %}>Bangalore</option>
+                </select>
+                <label for="location">Location</label>
+            </div>
+
+            <button type="submit" class="submit-btn">Predict & Recommend</button>
+        </form>
+    </div>
+{% endblock %}
